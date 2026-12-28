@@ -1,0 +1,5 @@
+allowBuilds:
+  esbuild: true
+# esbuild (a Vite dependency) needs its postinstall script to link the
+# platform binary. pnpm blocks build scripts unless they are named here, so
+# this keeps a local install and a Vercel build doing the same thing.

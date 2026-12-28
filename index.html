@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDFB">
+<meta name="description" content="Rosxtine — cake topper catalogue.">
+<title>Rosxtine</title>
+
+<!-- Full-screen on an iPad once added to the home screen. -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Rosxtine">
+
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+
+<!-- iOS ignores the manifest's icons and uses this one for the home screen.
+     Without it Safari falls back to a letter. -->
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<link rel="manifest" href="/manifest.webmanifest">
+
+<!--
+  LOADING SCREEN STYLES — inline on purpose, do not move to index.css.
+
+  The loader markup below is parsed before any stylesheet has arrived. If its
+  sizing lived in the external CSS there would be a frame where an SVG with a
+  viewBox and no width stretches to fill the viewport, showing one enormous
+  star before snapping down to size. So everything the loader needs is here,
+  and it uses its own class names rather than Tailwind utilities.
+-->
+<style>
+  #loader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(120% 90% at 50% 10%, #FFFFFF 0%, #FFFDFB 45%, #F4F6EE 100%);
+    transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), visibility 600ms;
+    /* Failsafe: if the bundle never runs, the loader still gets out of the way. */
+    animation: loader-failsafe 0s linear 6s forwards;
+  }
+
+  #loader.is-done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  @keyframes loader-failsafe {
+    to { opacity: 0; visibility: hidden; pointer-events: none; }
+  }
+
+  .ld-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 1.5rem;
+  }
+
+  /* Explicit size, plus width/height attributes on the element itself, so the
+     drawing is never laid out at its stretched default. */
+  .ld-cake { width: 240px; height: 240px; overflow: visible; }
+
+  @media (min-width: 640px) {
+    .ld-cake { width: 288px; height: 288px; }
+  }
+
+  /* An SVG transform-origin resolves against the viewBox unless told
+     otherwise, so "scale from my own bottom" would scale from the bottom of
+     the whole drawing and fling the part across the canvas. */
+  .ld-plate, .ld-tier-b, .ld-tier-t, .ld-drip,
+  .ld-topper, .ld-squash, .ld-sparkle {
+    transform-box: fill-box;
+  }
+
+  .ld-logo {
+    display: block;
+    width: 210px;
+    height: auto;
+    margin: 1.1rem auto 0;
+  }
+
+  @media (min-width: 640px) {
+    .ld-logo { width: 250px; }
+  }
+
+
+  /* --- the build sequence ------------------------------------------- */
+
+  @keyframes cake-rise {
+    0%   { opacity: 0; transform: translateY(26px) scale(0.94); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes topper-drop {
+    0%   { opacity: 0; transform: translateY(-120px) rotate(-8deg); }
+    55%  { opacity: 1; }
+    70%  { transform: translateY(6px) rotate(2deg); }
+    85%  { transform: translateY(-3px) rotate(-1deg); }
+    100% { opacity: 1; transform: translateY(0) rotate(0deg); }
+  }
+
+  @keyframes cake-squash {
+    0%, 60% { transform: scaleY(1) scaleX(1); }
+    72%     { transform: scaleY(0.955) scaleX(1.035); }
+    86%     { transform: scaleY(1.015) scaleX(0.99); }
+    100%    { transform: scaleY(1) scaleX(1); }
+  }
+
+  @keyframes sparkle-pop {
+    0%   { opacity: 0; transform: scale(0) translateY(0); }
+    35%  { opacity: 1; transform: scale(1.15) translateY(-10px); }
+    100% { opacity: 0; transform: scale(0.4) translateY(-30px); }
+  }
+
+  @keyframes ld-fade-up {
+    0%   { opacity: 0; transform: translateY(14px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+
+  .ld-plate  { animation: cake-rise 520ms cubic-bezier(0.22,1,0.36,1) 40ms both; }
+  .ld-tier-b { animation: cake-rise 520ms cubic-bezier(0.22,1,0.36,1) 160ms both; }
+  .ld-tier-t { animation: cake-rise 520ms cubic-bezier(0.22,1,0.36,1) 300ms both; }
+  .ld-drip   { animation: cake-rise 460ms cubic-bezier(0.22,1,0.36,1) 420ms both; }
+  .ld-topper { animation: topper-drop 900ms cubic-bezier(0.34,1.56,0.64,1) 620ms both; }
+  .ld-squash { animation: cake-squash 900ms cubic-bezier(0.22,1,0.36,1) 620ms both;
+               transform-origin: 50% 100%; }
+
+  /* opacity:0 is the resting state, so nothing shows before its turn even if
+     the animation has not started its clock yet. */
+  .ld-sparkle { opacity: 0; transform-origin: center; }
+  .ld-sparkle--1 { animation: sparkle-pop 760ms ease-out 1000ms both; }
+  .ld-sparkle--2 { animation: sparkle-pop 760ms ease-out 1100ms both; }
+  .ld-sparkle--3 { animation: sparkle-pop 760ms ease-out 1060ms both; }
+  .ld-sparkle--4 { animation: sparkle-pop 760ms ease-out 1150ms both; }
+
+  .ld-logo { animation: ld-fade-up 560ms cubic-bezier(0.22,1,0.36,1) 1080ms both; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #loader *, #loader *::before, #loader *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+</style>
+</head>
+
+<body class="grain">
+
+<!--
+  If you change the shop name, change it here too — this copy is plain HTML
+  and cannot read src/data/cakes.js.
+-->
+<div id="loader" role="status" aria-label="Loading the catalogue">
+  <div class="ld-inner">
+
+    <svg class="ld-cake" width="240" height="240" viewBox="0 0 200 212" fill="none" aria-hidden="true">
+      <!-- topper: a gold star on a pick -->
+      <g class="ld-topper">
+        <rect x="98.6" y="34" width="2.8" height="44" rx="1.4" fill="#B9C29A"/>
+        <path d="M100 8l5.9 12.6 13.6 1.9-9.9 9.9 2.4 13.8L100 39.6l-12 6.6 2.4-13.8-9.9-9.9 13.6-1.9z" fill="#DDB267"/>
+        <path d="M100 13.5l3.8 8.2 8.8 1.2-6.4 6.4 1.6 9-7.8-4.3-7.8 4.3 1.6-9-6.4-6.4 8.8-1.2z" fill="#EBCE93"/>
+      </g>
+
+      <g fill="#F2A6BA">
+        <circle class="ld-sparkle ld-sparkle--1" cx="66"  cy="62" r="3.4"/>
+        <circle class="ld-sparkle ld-sparkle--2" cx="134" cy="56" r="2.8"/>
+        <circle class="ld-sparkle ld-sparkle--3" cx="78"  cy="44" r="2.2"/>
+        <circle class="ld-sparkle ld-sparkle--4" cx="124" cy="40" r="3"/>
+      </g>
+
+      <g class="ld-squash">
+        <g class="ld-tier-t">
+          <rect x="66" y="92" width="68" height="40" rx="5" fill="#FFFFFF"/>
+          <rect x="66" y="92" width="68" height="40" rx="5" fill="#2E3326" fill-opacity="0.035"/>
+        </g>
+
+        <g class="ld-drip">
+          <rect x="62" y="80" width="76" height="18" rx="9" fill="#F8C8D4"/>
+          <circle cx="72"  cy="97" r="5"   fill="#F8C8D4"/>
+          <circle cx="90"  cy="99" r="4"   fill="#F8C8D4"/>
+          <circle cx="110" cy="98" r="4.6" fill="#F8C8D4"/>
+          <circle cx="128" cy="96" r="3.6" fill="#F8C8D4"/>
+          <circle cx="82"  cy="78" r="6"   fill="#FBDCE5"/>
+          <circle cx="100" cy="75" r="6.6" fill="#FBDCE5"/>
+          <circle cx="118" cy="78" r="6"   fill="#FBDCE5"/>
+        </g>
+
+        <g class="ld-tier-b">
+          <rect x="38" y="140" width="124" height="44" rx="6" fill="#FFFFFF"/>
+          <rect x="38" y="140" width="124" height="44" rx="6" fill="#2E3326" fill-opacity="0.045"/>
+          <rect x="34" y="128" width="132" height="20" rx="10" fill="#F2A6BA"/>
+          <circle cx="48"  cy="147" r="5.4" fill="#F2A6BA"/>
+          <circle cx="70"  cy="149" r="4.4" fill="#F2A6BA"/>
+          <circle cx="94"  cy="148" r="5"   fill="#F2A6BA"/>
+          <circle cx="118" cy="149" r="4.2" fill="#F2A6BA"/>
+          <circle cx="142" cy="147" r="5.2" fill="#F2A6BA"/>
+        </g>
+
+        <g class="ld-plate">
+          <ellipse cx="100" cy="190" rx="80" ry="11" fill="#D3DAC0"/>
+          <ellipse cx="100" cy="187" rx="72" ry="8"  fill="#E8EBDC"/>
+        </g>
+      </g>
+    </svg>
+
+    <!-- The wordmark only: the lockup's own little cake would be a second
+         cake next to the animated one above. width/height are set so this
+         reserves its space before the file has loaded. -->
+    <img class="ld-logo" src="/img/logo-wordmark.png" width="480" height="165"
+         alt="Rosxtine — theme cakes on the go">
+
+  </div>
+</div>
+
+<div id="root" class="relative z-10"></div>
+
+<script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
