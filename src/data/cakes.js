@@ -351,51 +351,5 @@ export const CAKES = [
         ],
     },
 
-    {
-        slug: "rose-gold-number-two",
-        title: "Rose Gold Number Two",
-        category: "Birthday",
-        price: 390,
-        available: false,
-        featured: false,
-        tags: ["rose gold","number","balloons","pink"],
-        description:
-            "Rose-gold number candle with a matching balloon cluster. Currently out of stock — the gold version is available.",
-        images: [
-        {
-            w: 3521, h: 5274,
-            lqip: "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAACwBQCdASoUAB4APqlEnkmmI6MhMAwAwBUJYgCxHuI20DvFKExZ7+y5gof08QbKVDta6ZkrpgAAzfEVol3OsdJe/EKX/56g3xW9BTZGVLScFAPzxm3I/5xa8mrXCWEMRtm7FDxhGgVUNEAs0KimLUFK+GlxWV9vv8B3ZKc6s7uebixy4OQRAewQKiWqUwhd/AAAAA==",
-            sizes: [
-                { size: 'thumb', file: '4ijfufptecgmhner_thumb.webp', w: 400 },
-                { size: 'medium', file: '4ijfufptecgmhner_medium.webp', w: 800 },
-                { size: 'large', file: '4ijfufptecgmhner_large.webp', w: 1600 },
-                { size: 'full', file: '4ijfufptecgmhner_full.webp', w: 2400 },
-            ],
-        },
-        ],
-    },
 
-    {
-        slug: "space-wedding-figurines",
-        title: "Space Wedding Figurines",
-        category: "Wedding",
-        price: 1150,
-        available: true,
-        featured: false,
-        tags: ["wedding","figurines","novelty","bride and groom"],
-        description:
-            "Novelty bride-and-groom figurines for couples who would rather not have the traditional pair. Hand-painted, keepsake quality.",
-        images: [
-        {
-            w: 5184, h: 3456,
-            lqip: "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAwCdASoUAA0APrVKoUmnJCOhMAgA4BaJZwC/OB6RMzebDxYA+hcQAP5wtwVvb+g85bN+nmaeid4LkKUuL5DmrRbX58tPCDzyBNAA",
-            sizes: [
-                { size: 'thumb', file: 'kuozkui2sy6cva6x_thumb.webp', w: 400 },
-                { size: 'medium', file: 'kuozkui2sy6cva6x_medium.webp', w: 800 },
-                { size: 'large', file: 'kuozkui2sy6cva6x_large.webp', w: 1600 },
-                { size: 'full', file: 'kuozkui2sy6cva6x_full.webp', w: 2400 },
-            ],
-        },
-        ],
-    },
 ];
